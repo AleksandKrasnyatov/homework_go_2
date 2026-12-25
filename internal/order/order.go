@@ -15,8 +15,6 @@ const (
 )
 
 // OrderSummary собирает краткое описание заказа.
-//
-// TODO: верните строку "status=<status_text> payment=<payment_text> price_kop=<price>". Статусы: new, paid, canceled, неизвестный — unknown; paid=true даёт paid, иначе not_paid; отрицательную цену считайте 0, остальные рубли переведите в копейки.
 func OrderSummary(status int, priceRub int, paid bool) string {
 	var statusText, paymentText = "unknown", "not_paid"
 	var price int
