@@ -4,149 +4,231 @@ package constants
 // const, iota, enum-like значения, switch,
 // статусы, роли, приоритеты, типы событий и простые текстовые маппинги.
 
-// TODO: задайте константу appName со значением "go-homework-2".
-const appName = ""
+const appName = "go-homework-2"
 
-// TODO: задайте константу maxAttempts со значением 3.
-const maxAttempts = 0
+const maxAttempts = 3
 
 // Статусы оплаты.
-//
-// TODO: задайте последовательные статусы StatusNew=0, StatusPaid=1 и StatusCanceled=2 в одном const-блоке.
 const (
-	StatusNew      = 0
-	StatusPaid     = 1
-	StatusCanceled = 2
+	StatusNew = iota
+	StatusPaid
+	StatusCanceled
 )
 
 // Роли пользователя.
-//
-// TODO: задайте последовательные роли RoleGuest=0, RoleUser=1 и RoleAdmin=2 в одном const-блоке.
 const (
-	RoleGuest = 0
-	RoleUser  = 1
-	RoleAdmin = 2
+	RoleGuest = iota
+	RoleUser
+	RoleAdmin
 )
 
 // Приоритеты задачи.
-//
-// TODO: задайте PriorityLow=1, PriorityMedium=2 и PriorityHigh=3 в порядке возрастания важности; 0 должен оставаться неизвестным значением.
 const (
-	PriorityLow    = 0
-	PriorityMedium = 0
-	PriorityHigh   = 0
+	PriorityLow = iota + 1
+	PriorityMedium
+	PriorityHigh
 )
 
 // Типы событий.
-//
-// TODO: задайте EventCreated, EventUpdated и EventDeleted как три различных последовательных значения в указанном порядке.
 const (
-	EventCreated = 0
-	EventUpdated = 0
-	EventDeleted = 0
+	EventCreated = iota
+	EventUpdated
+	EventDeleted
 )
 
 // AppName возвращает имя приложения.
-//
-// TODO: верните значение константы appName — строку "go-homework-2".
 func AppName() string {
-	return ""
+	return appName
 }
 
 // MaxAttempts возвращает максимальное количество попыток.
-//
-// TODO: верните значение константы maxAttempts — число 3.
 func MaxAttempts() int {
-	return 0
+	return maxAttempts
 }
 
 // StatusText возвращает текстовое представление статуса.
-//
-// TODO: верните "new" для StatusNew, "paid" для StatusPaid, "canceled" для StatusCanceled и "unknown" для любого другого значения.
 func StatusText(status int) string {
-	return ""
+	switch status {
+	case StatusNew:
+		return "new"
+	case StatusPaid:
+		return "paid"
+	case StatusCanceled:
+		return "canceled"
+	}
+	return "unknown"
 }
 
 // IsFinalStatus проверяет, является ли статус финальным.
-//
-// TODO: верните true для StatusPaid и StatusCanceled. Для StatusNew и неизвестных значений верните false.
 func IsFinalStatus(status int) bool {
-	return false
+	switch status {
+	case StatusPaid, StatusCanceled:
+		return true
+	default:
+		return false
+	}
 }
 
 // NextStatus возвращает следующий статус.
-//
-// TODO: для StatusNew верните StatusPaid; StatusPaid и StatusCanceled оставьте без изменений; для неизвестного значения верните StatusNew.
 func NextStatus(status int) int {
-	return 0
+	switch status {
+	case StatusNew:
+		return StatusPaid
+	case StatusPaid, StatusCanceled:
+		return status
+	}
+
+	return StatusNew
 }
 
 // RoleText возвращает текстовое представление роли.
-//
-// TODO: верните "guest" для RoleGuest, "user" для RoleUser, "admin" для RoleAdmin и "unknown" для любого другого значения.
 func RoleText(role int) string {
-	return ""
+	switch role {
+	case RoleGuest:
+		return "guest"
+	case RoleUser:
+		return "user"
+	case RoleAdmin:
+		return "admin"
+	}
+
+	return "unknown"
 }
 
 // CanEdit проверяет, может ли пользователь редактировать данные.
-//
-// TODO: верните true только для RoleAdmin. Для RoleGuest, RoleUser и неизвестных ролей верните false.
 func CanEdit(role int) bool {
+	if role == RoleAdmin {
+		return true
+	}
 	return false
 }
 
 // HTTPStatusText возвращает текст HTTP-статуса.
-//
-// TODO: верните "OK" для 200, "Created" для 201, "Bad Request" для 400, "Not Found" для 404 и "Unknown" для остальных кодов.
 func HTTPStatusText(code int) string {
-	return ""
+	const (
+		statusOk         = 200
+		statusCreated    = 201
+		statusBadRequest = 400
+		statusNotFound   = 404
+	)
+
+	switch code {
+	case statusOk:
+		return "OK"
+	case statusCreated:
+		return "Created"
+	case statusBadRequest:
+		return "Bad Request"
+	case statusNotFound:
+		return "Not Found"
+	}
+
+	return "Unknown"
 }
 
 // DayType возвращает тип дня недели.
-//
-// TODO: верните "working" для дней 1-5, "weekend" для 6-7 и "unknown" для любого другого номера. В этой задаче 1 — понедельник, 7 — воскресенье.
 func DayType(day int) string {
-	return ""
+	const (
+		monday = iota + 1
+		tuesday
+		wednesday
+		thursday
+		friday
+		saturday
+		sunday
+	)
+
+	switch day {
+	case monday, tuesday, wednesday, thursday, friday:
+		return "working"
+	case saturday, sunday:
+		return "weekend"
+	}
+
+	return "unknown"
 }
 
 // PriorityText возвращает текстовое представление приоритета.
-//
-// TODO: верните "low" для PriorityLow, "medium" для PriorityMedium, "high" для PriorityHigh и "unknown" для любого другого значения.
 func PriorityText(priority int) string {
-	return ""
+	switch priority {
+	case PriorityLow:
+		return "low"
+	case PriorityMedium:
+		return "medium"
+	case PriorityHigh:
+		return "high"
+	}
+
+	return "unknown"
 }
 
 // IsKnownStatus проверяет, известен ли статус.
-//
-// TODO: верните true только для StatusNew, StatusPaid и StatusCanceled; для всех остальных значений верните false.
 func IsKnownStatus(status int) bool {
-	return false
+	switch status {
+	case StatusNew, StatusPaid, StatusCanceled:
+		return true
+	default:
+		return false
+	}
 }
 
 // PaymentStateText возвращает текст состояния оплаты.
-//
-// TODO: если canceled=true, верните "canceled" независимо от paid; иначе при paid=true верните "paid", а при обоих false — "pending".
 func PaymentStateText(paid, canceled bool) string {
-	return ""
+	if canceled {
+		return "canceled"
+	}
+	if paid {
+		return "paid"
+	}
+	return "pending"
 }
 
 // TrafficLightAction возвращает действие по цвету светофора.
-//
-// TODO: верните "stop" для "red", "wait" для "yellow", "go" для "green" и "unknown" для остальных строк.
 func TrafficLightAction(color string) string {
-	return ""
+	const (
+		red    = "red"
+		yellow = "yellow"
+		green  = "green"
+	)
+
+	switch color {
+	case red:
+		return "stop"
+	case yellow:
+		return "wait"
+	case green:
+		return "go"
+	}
+
+	return "unknown"
 }
 
 // GradeText возвращает текстовую оценку по score.
-//
-// TODO: верните "invalid" вне диапазона 0-100; "excellent" для 90-100; "good" для 75-89; "passed" для 50-74; "retry" для 0-49.
 func GradeText(score int) string {
-	return ""
+	switch true {
+	case score <= 100 && score >= 90:
+		return "excellent"
+	case score <= 89 && score >= 75:
+		return "good"
+	case score <= 74 && score >= 50:
+		return "passed"
+	case score <= 49 && score >= 0:
+		return "retry"
+	}
+
+	return "invalid"
 }
 
 // EventTypeText возвращает текстовое представление типа события.
-//
-// TODO: верните "created" для EventCreated, "updated" для EventUpdated, "deleted" для EventDeleted и "unknown" для любого другого значения.
 func EventTypeText(eventType int) string {
-	return ""
+	switch eventType {
+	case EventCreated:
+		return "created"
+	case EventUpdated:
+		return "updated"
+	case EventDeleted:
+		return "deleted"
+	}
+
+	return "unknown"
 }
